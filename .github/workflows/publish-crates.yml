@@ -9,6 +9,14 @@ on:
     secrets:
       CARGO_REGISTRY_TOKEN:
         required: true
+  # Publishes an existing release tag by hand, e.g. after a failed release run
+  # that is too old for GitHub to re-run.
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Release tag to publish, such as v0.2.0
+        required: true
+        type: string
 
 jobs:
   publish-crate:
@@ -20,6 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # Empty when called from the release, which checks out its tag.
+          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install Rust
