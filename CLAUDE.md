@@ -56,7 +56,8 @@ cargo clippy --locked --all-targets --all-features -- -D warnings
 cargo test --locked --all-targets --all-features
 ```
 
-CI runs exactly these (tests on Ubuntu and macOS). `src/runtime/tests.rs` is
+Spindle runs these checks on Linux. GitHub Actions also runs the tests on
+macOS. `src/runtime/tests.rs` is
 gated by `cfg(all(test, target_os = "linux"))`, so runtime integration tests
 do not run on macOS; rely on CI for them when developing locally on a Mac.
 Focused runs: `cargo test --locked <name_substring>`.
