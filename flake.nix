@@ -56,7 +56,7 @@
             cargoLock.lockFile = ./Cargo.lock;
 
             nativeBuildInputs = [ pkgs.pkg-config ];
-            buildInputs = lib.optionals pkgs.stdenv.isDarwin [ pkgs.libiconv ];
+            buildInputs = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ pkgs.libiconv ];
 
             meta = {
               description = cargoToml.package.description;
@@ -104,7 +104,7 @@
                 rustfmt
                 stdenv.cc
               ]
-              ++ lib.optionals stdenv.isDarwin [ libiconv ];
+              ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
             RUST_BACKTRACE = "1";
             CARGO_TARGET_DIR = "target/nix";
