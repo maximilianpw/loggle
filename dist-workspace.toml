@@ -23,3 +23,7 @@ publish-jobs = ["homebrew", "./publish-crates"]
 github-custom-job-permissions = { "publish-crates" = { contents = "read" } }
 # Whether to install an updater program
 install-updater = false
+
+# GitHub retired macos-14, the default runner in this dist version.
+[dist.github-custom-runners]
+aarch64-apple-darwin = "macos-15"
